@@ -454,7 +454,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                                 ]),
                                 Flex::make([
                                     Action::make('closeFilter')
-                                        ->label('Close')
+                                        ->label(__('media-manager::media-manager.actions.close'))
                                         ->icon(Heroicon::XCircle)
                                         ->color('danger')
                                         ->action(function () {
@@ -462,7 +462,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                                             $this->clearCachedSchemas();
                                         }),
                                     Action::make('clearFilters')
-                                        ->label('Clear Filters')
+                                        ->label(__('media-manager::media-manager.actions.clear_filters'))
                                         ->color('danger')
                                         ->outlined()
                                         ->disabled(fn () => ! $this->hasActiveFilters())
@@ -580,7 +580,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                                                                 return Flex::make([
                                                                     TextEntry::make('extension')
                                                                         ->hiddenLabel()
-                                                                        ->state(filled($item->extension) ? str($item->extension)->upper() : 'FILE')
+                                                                        ->state(filled($item->extension) ? str($item->extension)->upper() : __('media-manager::media-manager.common.file_fallback'))
                                                                         ->size(TextSize::ExtraSmall)
                                                                         ->badge(),
                                                                     TextEntry::make('size')
@@ -596,11 +596,13 @@ class MediaBrowser extends Component implements HasActions, HasForms
                                                         })
                                                         ->suffixActions([
                                                             Action::make('deselect')
+                                                                ->label(__('media-manager::media-manager.actions.deselect'))
                                                                 ->iconButton()
                                                                 ->icon(Heroicon::XMark)
                                                                 ->color('danger')
                                                                 ->action(fn () => $this->toggleSelection($itemKey)),
                                                             Action::make('locate')
+                                                                ->label(__('media-manager::media-manager.actions.locate'))
                                                                 ->iconButton()
                                                                 ->icon(Heroicon::OutlinedMagnifyingGlassCircle)
                                                                 ->action(fn () => $this->locateItem($itemKey)),
@@ -611,6 +613,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                                                                 ->media(fn () => $item->getUrl())
                                                                 ->visible($item instanceof ($this->getFileModel())),
                                                             Action::make('open_url')
+                                                                ->label(__('media-manager::media-manager.actions.open'))
                                                                 ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
                                                                 ->iconButton()
                                                                 ->url(fn () => $item->getUrl(), true)
@@ -1165,6 +1168,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                 ->limit(30)
                 ->hintActions([
                     Action::make('locate')
+                        ->label(__('media-manager::media-manager.actions.locate'))
                         ->iconButton()
                         ->icon(Heroicon::OutlinedMagnifyingGlassCircle)
                         ->action(fn () => $this->locateItem("file-{$file->id}")),
@@ -1174,6 +1178,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                         ->icon(Heroicon::OutlinedEye)
                         ->media($file->getUrl()),
                     Action::make('open_url')
+                        ->label(__('media-manager::media-manager.actions.open'))
                         ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
                         ->iconButton()
                         ->url($file->getUrl(), true),
@@ -1192,6 +1197,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                 ->visible(fn () => $this->isEditingTags)
                 ->hintAction(
                     Action::make('saveTags')
+                        ->label(__('media-manager::media-manager.actions.save_tags'))
                         ->icon('heroicon-m-check')
                         ->color('success')
                         ->action(fn () => $this->saveTags())
@@ -1206,6 +1212,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                 ->badge()
                 ->hintAction(
                     Action::make('editTags')
+                        ->label(__('media-manager::media-manager.actions.edit_tags'))
                         ->icon('heroicon-m-pencil-square')
                         ->action(function () use ($file) {
                             $this->selectedFileId = $file->id;
@@ -1413,7 +1420,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
 
         if ($crop['width'] < 1 || $crop['height'] < 1) {
             throw ValidationException::withMessages([
-                'cropData' => __('The crop width and height must be at least one pixel.'),
+                'cropData' => __('media-manager::media-manager.messages.crop_min_dimensions'),
             ]);
         }
 
@@ -1423,7 +1430,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
             && ($file->width < $crop['x'] + $crop['width'] || $file->height < $crop['y'] + $crop['height'])
         ) {
             throw ValidationException::withMessages([
-                'cropData' => __('The crop must stay within the original image dimensions.'),
+                'cropData' => __('media-manager::media-manager.messages.crop_outside_image'),
             ]);
         }
 
@@ -1439,7 +1446,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
 
         if (! $isRegistered) {
             throw ValidationException::withMessages([
-                'conversionName' => __('The selected conversion is not available for this file.'),
+                'conversionName' => __('media-manager::media-manager.messages.conversion_unavailable'),
             ]);
         }
     }
@@ -1499,6 +1506,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                 ->visible(fn () => $this->isEditingTags)
                 ->hintAction(
                     Action::make('saveFolderTags')
+                        ->label(__('media-manager::media-manager.actions.save_tags'))
                         ->icon('heroicon-m-check')
                         ->color('success')
                         ->action(fn () => $this->saveTags())
@@ -1513,6 +1521,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                 ->badge()
                 ->hintAction(
                     Action::make('editFolderTags')
+                        ->label(__('media-manager::media-manager.actions.edit_tags'))
                         ->icon('heroicon-m-pencil-square')
                         ->action(function () use ($folder) {
                             $this->editingFolderId = $folder->id;
