@@ -154,6 +154,16 @@ class File extends Model implements HasMedia
             return null;
         }
 
+        // Existing images may not have had the requested conversion generated yet.
+        // Fall back before resolving disk visibility so the original uses its own disk.
+        if (
+            $conversion !== ''
+            && str_starts_with((string) $media->mime_type, 'image/')
+            && ! $media->hasGeneratedConversion($conversion)
+        ) {
+            $conversion = '';
+        }
+
         // Originals live on the media disk, while named conversions may live on a dedicated conversions disk.
         // We prefer clean URLs for explicitly public disks and signed temporary URLs for everything else.
         if ($this->diskIsPublic($media, $conversion)) {
