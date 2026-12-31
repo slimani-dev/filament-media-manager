@@ -15,6 +15,7 @@ use Filament\Schemas\Components\Livewire;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Slimani\MediaManager\Form\RichEditor\FileAttachmentProviders\MediaManagerFileAttachmentProvider;
 use Slimani\MediaManager\Form\RichEditor\Nodes\MediaFileNode;
 use Slimani\MediaManager\Form\RichEditor\Nodes\MediaImageNode;
@@ -131,8 +132,7 @@ class MediaManagerRichContentPlugin implements HasFileAttachmentProvider, HasToo
                         if (! empty($acceptedTypes)) {
                             $isAccepted = false;
                             foreach ($acceptedTypes as $type) {
-                                $typePattern = str_replace(['/', '*'], ["\/", '.*'], $type);
-                                if (preg_match("/^{$typePattern}$/i", $file->mime_type)) {
+                                if (Str::is($type, (string) $file->mime_type, ignoreCase: true)) {
                                     $isAccepted = true;
                                     break;
                                 }

@@ -5,6 +5,7 @@ namespace Slimani\MediaManager\Tests;
 use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Livewire\Livewire;
 use Slimani\MediaManager\Livewire\MediaBrowser;
+use Slimani\MediaManager\Models\File;
 
 uses(TestCase::class);
 
@@ -54,3 +55,13 @@ it('locks the picker configuration against client updates', function (string $pr
     'statePath' => ['statePath', 'data.other'],
     'acceptedFileTypes' => ['acceptedFileTypes', []],
 ])->throws(CannotUpdateLockedPropertyException::class);
+
+it('matches accepted types literally, including mime types with special characters', function () {
+    $browser = new MediaBrowser;
+    $browser->acceptedFileTypes = ['image/svg+xml', 'video/*'];
+
+    expect($browser->isAccepted(new File(['mime_type' => 'image/svg+xml'])))->toBeTrue()
+        ->and($browser->isAccepted(new File(['mime_type' => 'video/mp4'])))->toBeTrue()
+        ->and($browser->isAccepted(new File(['mime_type' => 'image/png'])))->toBeFalse()
+        ->and($browser->isAccepted(new File))->toBeFalse();
+});
