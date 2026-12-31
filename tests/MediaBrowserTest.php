@@ -321,3 +321,27 @@ it('can deselect an item using toggleSelection', function () {
         ->call('toggleSelection', "file-{$file->id}")
         ->assertSet('selectedItems', []);
 });
+
+it('renders Arabic file detail actions and crop labels', function () {
+    app()->setLocale('ar');
+
+    $file = File::create(['name' => 'Arabic sidebar', 'mime_type' => 'image/jpeg', 'width' => 100, 'height' => 100]);
+    $file->addMedia(UploadedFile::fake()->image('arabic-sidebar.jpg', 100, 100))
+        ->toMediaCollection('default');
+
+    Livewire::test(MediaBrowser::class)
+        ->call('selectFile', $file->id)
+        ->assertSee('تعديل الوسوم')
+        ->assertSee('خيارات القص')
+        ->assertSee('اختيار القص')
+        ->assertSee('لم يتم ضبط أي قص يدوي');
+});
+
+it('renders Arabic filter actions', function () {
+    app()->setLocale('ar');
+
+    Livewire::test(MediaBrowser::class)
+        ->set('showFilters', true)
+        ->assertSee('إغلاق')
+        ->assertSee('مسح الفلاتر');
+});
