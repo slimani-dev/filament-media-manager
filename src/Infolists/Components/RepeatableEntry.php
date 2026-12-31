@@ -93,7 +93,7 @@ class RepeatableEntry extends BaseRepeatableEntry
     public function toEmbeddedHtml(): string
     {
         if ($this->isTable()) {
-            return $this->toEmbeddedTableHtml();
+            return parent::toEmbeddedHtml();
         }
 
         $items = $this->getItems();
