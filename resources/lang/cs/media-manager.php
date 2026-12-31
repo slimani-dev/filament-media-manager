@@ -12,6 +12,7 @@ return [
         'browse_media' => 'Procházet média',
         'cancel' => 'Zrušit',
         'select' => 'Vybrat',
+        'deselect' => 'Zrušit výběr',
         'select_file' => 'Vybrat soubor',
         'change_file' => 'Změnit soubor',
         'create_folder' => 'Vytvořit složku',
@@ -36,6 +37,9 @@ return [
         'force_regeneration' => 'Vynutit znovuvygenerování',
         'edit' => 'Upravit',
         'replace_file' => 'Nahradit soubor',
+        'choose_crop' => 'Vybrat ořez',
+        'save_crop' => 'Uložit ořez',
+        'remove_crop' => 'Odebrat ořez',
     ],
     'fields' => [
         'search_files' => 'Hledat soubory...',
@@ -53,6 +57,8 @@ return [
         'min_size_mb' => 'Min. velikost (MB)',
         'max_size_mb' => 'Max. velikost (MB)',
         'specific_conversions' => 'Konkrétní konverze',
+        'crop_variants' => 'Varianty ořezu',
+        'conversion' => 'Konverze',
     ],
 
     'sort' => [
@@ -101,6 +107,13 @@ return [
         'no_alt_text' => 'Bez alternativního textu',
         'upload_name_help' => 'Volitelné. Pokud zůstane prázdné, jako název se použije původní název souboru.',
         'alt_text_help' => 'Používá se pro atribut alt obrázku a SEO.',
+        'no_manual_crops' => 'Není nastaven žádný ruční ořez',
+        'choose_crop_heading' => 'Vybrat ořez',
+        'crop_saved' => 'Ořez byl uložen a konverze znovu vygenerována',
+        'crop_removed' => 'Ruční ořez byl odebrán, konverze byla automaticky znovu vygenerována',
+        'crop_min_dimensions' => 'Šířka i výška ořezu musí být alespoň jeden pixel.',
+        'crop_outside_image' => 'Ořez musí zůstat v rozměrech původního obrázku.',
+        'conversion_unavailable' => 'Vybraná konverze není pro tento soubor dostupná.',
     ],
 
     'details' => [

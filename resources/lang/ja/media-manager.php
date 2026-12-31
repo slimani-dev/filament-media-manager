@@ -12,6 +12,7 @@ return [
         'browse_media' => 'メディアを参照',
         'cancel' => 'キャンセル',
         'select' => '選択',
+        'deselect' => '選択を解除',
         'select_file' => 'ファイルを選択',
         'change_file' => 'ファイルを変更',
         'create_folder' => 'フォルダーを作成',
@@ -36,6 +37,9 @@ return [
         'force_regeneration' => '強制再生成',
         'edit' => '編集',
         'replace_file' => 'ファイルを置換',
+        'choose_crop' => '切り抜きを選択',
+        'save_crop' => '切り抜きを保存',
+        'remove_crop' => '切り抜きを削除',
     ],
     'fields' => [
         'search_files' => 'ファイルを検索...',
@@ -53,6 +57,8 @@ return [
         'min_size_mb' => '最小サイズ (MB)',
         'max_size_mb' => '最大サイズ (MB)',
         'specific_conversions' => '特定の変換',
+        'crop_variants' => '切り抜きのバリエーション',
+        'conversion' => '変換',
     ],
 
     'sort' => [
@@ -101,6 +107,13 @@ return [
         'no_alt_text' => '代替テキストなし',
         'upload_name_help' => '任意。空欄の場合、元のファイル名がタイトルとして使用されます。',
         'alt_text_help' => '画像の alt 属性と SEO に使用されます。',
+        'no_manual_crops' => '手動の切り抜きは設定されていません',
+        'choose_crop_heading' => '切り抜きを選択',
+        'crop_saved' => '切り抜きを保存し、変換を再生成しました',
+        'crop_removed' => '手動の切り抜きを削除し、変換を自動的に再生成しました',
+        'crop_min_dimensions' => '切り抜きの幅と高さは 1 ピクセル以上にしてください。',
+        'crop_outside_image' => '切り抜きは元の画像の範囲内に収めてください。',
+        'conversion_unavailable' => '選択した変換はこのファイルでは利用できません。',
     ],
 
     'details' => [

@@ -12,6 +12,7 @@ return [
         'browse_media' => 'Navegar na mídia',
         'cancel' => 'Cancelar',
         'select' => 'Selecionar',
+        'deselect' => 'Desmarcar',
         'select_file' => 'Selecionar arquivo',
         'change_file' => 'Alterar arquivo',
         'create_folder' => 'Criar pasta',
@@ -36,6 +37,9 @@ return [
         'force_regeneration' => 'Forçar regeneração',
         'edit' => 'Editar',
         'replace_file' => 'Substituir arquivo',
+        'choose_crop' => 'Escolher recorte',
+        'save_crop' => 'Salvar recorte',
+        'remove_crop' => 'Remover recorte',
     ],
     'fields' => [
         'search_files' => 'Pesquisar arquivos...',
@@ -53,6 +57,8 @@ return [
         'min_size_mb' => 'Tamanho mín. (MB)',
         'max_size_mb' => 'Tamanho máx. (MB)',
         'specific_conversions' => 'Conversões específicas',
+        'crop_variants' => 'Variantes de recorte',
+        'conversion' => 'Conversão',
     ],
 
     'sort' => [
@@ -101,6 +107,13 @@ return [
         'no_alt_text' => 'Sem texto alternativo',
         'upload_name_help' => 'Opcional. Se vazio, o nome original do arquivo será usado como título.',
         'alt_text_help' => 'Usado para o atributo alt da imagem e SEO.',
+        'no_manual_crops' => 'Nenhum recorte manual definido',
+        'choose_crop_heading' => 'Escolher recorte',
+        'crop_saved' => 'Recorte salvo e conversão regenerada',
+        'crop_removed' => 'Recorte manual removido, conversão regenerada automaticamente',
+        'crop_min_dimensions' => 'A largura e a altura do recorte devem ter pelo menos um pixel.',
+        'crop_outside_image' => 'O recorte deve ficar dentro das dimensões da imagem original.',
+        'conversion_unavailable' => 'A conversão selecionada não está disponível para este arquivo.',
     ],
 
     'details' => [

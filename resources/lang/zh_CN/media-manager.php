@@ -12,6 +12,7 @@ return [
         'browse_media' => '浏览媒体',
         'cancel' => '取消',
         'select' => '选择',
+        'deselect' => '取消选择',
         'select_file' => '选择文件',
         'change_file' => '更改文件',
         'create_folder' => '创建文件夹',
@@ -36,6 +37,9 @@ return [
         'force_regeneration' => '强制重新生成',
         'edit' => '编辑',
         'replace_file' => '替换文件',
+        'choose_crop' => '选择裁剪',
+        'save_crop' => '保存裁剪',
+        'remove_crop' => '移除裁剪',
     ],
     'fields' => [
         'search_files' => '搜索文件...',
@@ -53,6 +57,8 @@ return [
         'min_size_mb' => '最小大小 (MB)',
         'max_size_mb' => '最大大小 (MB)',
         'specific_conversions' => '指定转换',
+        'crop_variants' => '裁剪变体',
+        'conversion' => '转换',
     ],
 
     'sort' => [
@@ -101,6 +107,13 @@ return [
         'no_alt_text' => '无替代文本',
         'upload_name_help' => '可选。如果留空，将使用原始文件名作为标题。',
         'alt_text_help' => '用于图片的 alt 属性和 SEO。',
+        'no_manual_crops' => '未设置手动裁剪',
+        'choose_crop_heading' => '选择裁剪',
+        'crop_saved' => '裁剪已保存，转换已重新生成',
+        'crop_removed' => '手动裁剪已移除，转换已自动重新生成',
+        'crop_min_dimensions' => '裁剪的宽度和高度必须至少为一个像素。',
+        'crop_outside_image' => '裁剪区域必须在原始图片尺寸范围内。',
+        'conversion_unavailable' => '所选转换不适用于此文件。',
     ],
 
     'details' => [

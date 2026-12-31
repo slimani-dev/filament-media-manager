@@ -17,6 +17,7 @@ All notable changes to `filament-media-manager` will be documented in this file.
 
 ### Added
 - **Arabic translations**: Crop controls, tag, filter and file actions are fully translated (thanks @aymanalhattami, #23).
+- **Complete translations**: The crop controls, messages and deselect action are translated in all 20 languages.
 
 ## v0.17.3 - 2026-11-04
 

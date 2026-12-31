@@ -12,6 +12,7 @@ return [
         'browse_media' => 'Duyệt phương tiện',
         'cancel' => 'Hủy',
         'select' => 'Chọn',
+        'deselect' => 'Bỏ chọn',
         'select_file' => 'Chọn tệp',
         'change_file' => 'Thay đổi tệp',
         'create_folder' => 'Tạo thư mục',
@@ -36,6 +37,9 @@ return [
         'force_regeneration' => 'Buộc tạo lại',
         'edit' => 'Chỉnh sửa',
         'replace_file' => 'Thay thế tệp',
+        'choose_crop' => 'Chọn vùng cắt',
+        'save_crop' => 'Lưu vùng cắt',
+        'remove_crop' => 'Xóa vùng cắt',
     ],
     'fields' => [
         'search_files' => 'Tìm kiếm tệp...',
@@ -53,6 +57,8 @@ return [
         'min_size_mb' => 'Kích thước tối thiểu (MB)',
         'max_size_mb' => 'Kích thước tối đa (MB)',
         'specific_conversions' => 'Chuyển đổi cụ thể',
+        'crop_variants' => 'Các biến thể cắt',
+        'conversion' => 'Chuyển đổi',
     ],
 
     'sort' => [
@@ -101,6 +107,13 @@ return [
         'no_alt_text' => 'Không có văn bản thay thế',
         'upload_name_help' => 'Tùy chọn. Nếu để trống, tên tệp gốc sẽ được dùng làm tiêu đề.',
         'alt_text_help' => 'Được dùng cho thuộc tính alt của hình ảnh và SEO.',
+        'no_manual_crops' => 'Chưa thiết lập vùng cắt thủ công',
+        'choose_crop_heading' => 'Chọn vùng cắt',
+        'crop_saved' => 'Đã lưu vùng cắt và tạo lại chuyển đổi',
+        'crop_removed' => 'Đã xóa vùng cắt thủ công, chuyển đổi được tự động tạo lại',
+        'crop_min_dimensions' => 'Chiều rộng và chiều cao vùng cắt phải ít nhất là một pixel.',
+        'crop_outside_image' => 'Vùng cắt phải nằm trong kích thước của hình ảnh gốc.',
+        'conversion_unavailable' => 'Chuyển đổi đã chọn không khả dụng cho tệp này.',
     ],
 
     'details' => [

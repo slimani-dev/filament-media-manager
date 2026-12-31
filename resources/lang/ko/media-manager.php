@@ -12,6 +12,7 @@ return [
         'browse_media' => '미디어 찾아보기',
         'cancel' => '취소',
         'select' => '선택',
+        'deselect' => '선택 해제',
         'select_file' => '파일 선택',
         'change_file' => '파일 변경',
         'create_folder' => '폴더 만들기',
@@ -36,6 +37,9 @@ return [
         'force_regeneration' => '강제로 다시 생성',
         'edit' => '수정',
         'replace_file' => '파일 교체',
+        'choose_crop' => '자르기 선택',
+        'save_crop' => '자르기 저장',
+        'remove_crop' => '자르기 제거',
     ],
     'fields' => [
         'search_files' => '파일 검색...',
@@ -53,6 +57,8 @@ return [
         'min_size_mb' => '최소 크기 (MB)',
         'max_size_mb' => '최대 크기 (MB)',
         'specific_conversions' => '특정 변환',
+        'crop_variants' => '자르기 종류',
+        'conversion' => '변환',
     ],
 
     'sort' => [
@@ -101,6 +107,13 @@ return [
         'no_alt_text' => '대체 텍스트 없음',
         'upload_name_help' => '선택 사항입니다. 비워 두면 원본 파일명이 제목으로 사용됩니다.',
         'alt_text_help' => '이미지 alt 속성과 SEO에 사용됩니다.',
+        'no_manual_crops' => '설정된 수동 자르기가 없습니다',
+        'choose_crop_heading' => '자르기 선택',
+        'crop_saved' => '자르기를 저장하고 변환을 다시 생성했습니다',
+        'crop_removed' => '수동 자르기를 제거하고 변환을 자동으로 다시 생성했습니다',
+        'crop_min_dimensions' => '자르기 너비와 높이는 1픽셀 이상이어야 합니다.',
+        'crop_outside_image' => '자르기 영역은 원본 이미지 크기를 벗어날 수 없습니다.',
+        'conversion_unavailable' => '선택한 변환은 이 파일에 사용할 수 없습니다.',
     ],
 
     'details' => [

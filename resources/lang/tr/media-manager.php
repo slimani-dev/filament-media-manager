@@ -12,6 +12,7 @@ return [
         'browse_media' => 'Medyaya Gözat',
         'cancel' => 'İptal',
         'select' => 'Seç',
+        'deselect' => 'Seçimi kaldır',
         'select_file' => 'Dosya Seç',
         'change_file' => 'Dosyayı Değiştir',
         'create_folder' => 'Klasör Oluştur',
@@ -36,6 +37,9 @@ return [
         'force_regeneration' => 'Yeniden Oluşturmayı Zorla',
         'edit' => 'Düzenle',
         'replace_file' => 'Dosyayı değiştir',
+        'choose_crop' => 'Kırpma seç',
+        'save_crop' => 'Kırpmayı kaydet',
+        'remove_crop' => 'Kırpmayı kaldır',
     ],
     'fields' => [
         'search_files' => 'Dosya ara...',
@@ -53,6 +57,8 @@ return [
         'min_size_mb' => 'Min Boyut (MB)',
         'max_size_mb' => 'Maks Boyut (MB)',
         'specific_conversions' => 'Belirli Dönüşümler',
+        'crop_variants' => 'Kırpma çeşitleri',
+        'conversion' => 'Dönüşüm',
     ],
 
     'sort' => [
@@ -101,6 +107,13 @@ return [
         'no_alt_text' => 'Alternatif metin yok',
         'upload_name_help' => 'İsteğe bağlı. Boş bırakılırsa, orijinal dosya adı başlık olarak kullanılır.',
         'alt_text_help' => 'Görselin alt özelliği ve SEO için kullanılır.',
+        'no_manual_crops' => 'Elle kırpma ayarlanmamış',
+        'choose_crop_heading' => 'Kırpma seç',
+        'crop_saved' => 'Kırpma kaydedildi ve dönüşüm yeniden oluşturuldu',
+        'crop_removed' => 'Elle kırpma kaldırıldı, dönüşüm otomatik olarak yeniden oluşturuldu',
+        'crop_min_dimensions' => 'Kırpma genişliği ve yüksekliği en az bir piksel olmalıdır.',
+        'crop_outside_image' => 'Kırpma, orijinal görselin boyutları içinde kalmalıdır.',
+        'conversion_unavailable' => 'Seçilen dönüşüm bu dosya için kullanılamıyor.',
     ],
 
     'details' => [

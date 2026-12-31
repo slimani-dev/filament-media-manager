@@ -12,6 +12,7 @@ return [
         'browse_media' => 'Parcourir les médias',
         'cancel' => 'Annuler',
         'select' => 'Sélectionner',
+        'deselect' => 'Désélectionner',
         'select_file' => 'Sélectionner un fichier',
         'change_file' => 'Changer le fichier',
         'create_folder' => 'Créer un dossier',
@@ -36,6 +37,9 @@ return [
         'force_regeneration' => 'Forcer la régénération',
         'edit' => 'Modifier',
         'replace_file' => 'Remplacer le fichier',
+        'choose_crop' => 'Choisir le recadrage',
+        'save_crop' => 'Enregistrer le recadrage',
+        'remove_crop' => 'Supprimer le recadrage',
     ],
     'fields' => [
         'search_files' => 'Rechercher des fichiers...',
@@ -53,6 +57,8 @@ return [
         'min_size_mb' => 'Taille min. (Mo)',
         'max_size_mb' => 'Taille max. (Mo)',
         'specific_conversions' => 'Conversions spécifiques',
+        'crop_variants' => 'Variantes de recadrage',
+        'conversion' => 'Conversion',
     ],
 
     'sort' => [
@@ -101,6 +107,13 @@ return [
         'no_alt_text' => 'Aucun texte alternatif',
         'upload_name_help' => 'Optionnel. Si laissé vide, le nom de fichier original sera utilisé comme titre.',
         'alt_text_help' => "Utilisé pour l'attribut alt de l'image et le référencement.",
+        'no_manual_crops' => 'Aucun recadrage manuel défini',
+        'choose_crop_heading' => 'Choisir le recadrage',
+        'crop_saved' => 'Recadrage enregistré et conversion régénérée',
+        'crop_removed' => 'Recadrage manuel supprimé, conversion régénérée automatiquement',
+        'crop_min_dimensions' => 'La largeur et la hauteur du recadrage doivent être d’au moins un pixel.',
+        'crop_outside_image' => 'Le recadrage doit rester dans les dimensions de l’image d’origine.',
+        'conversion_unavailable' => 'La conversion sélectionnée n’est pas disponible pour ce fichier.',
     ],
 
     'details' => [
