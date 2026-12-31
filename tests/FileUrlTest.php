@@ -107,6 +107,8 @@ it('uses the conversions disk visibility for named conversions', function () {
     config()->set('filesystems.disks.public.visibility', 'public');
 
     $media = makeFakeMedia('s3', 'public');
+    $media->mime_type = 'image/jpeg';
+    $media->generated_conversions = ['thumb' => true];
 
     $file = makeTestFileWithMedia($media);
 
@@ -119,6 +121,8 @@ it('falls back to the original disk when no conversions disk is set', function (
     config()->set('filesystems.disks.public.visibility', 'public');
 
     $media = makeFakeMedia('public');
+    $media->mime_type = 'image/jpeg';
+    $media->generated_conversions = ['preview' => true];
 
     $file = makeTestFileWithMedia($media);
 
@@ -131,4 +135,51 @@ it('returns null when the file has no media', function () {
     $file = makeTestFileWithMedia(null);
 
     expect($file->getUrl())->toBeNull();
+});
+
+it('falls back to the public original when an image conversion has not been generated', function (string $conversion, array $generatedConversions) {
+    config()->set('filesystems.disks.public.visibility', 'public');
+    config()->set('filesystems.disks.s3.visibility', 'private');
+
+    $media = makeFakeMedia('public', 's3');
+    $media->mime_type = 'image/jpeg';
+    $media->generated_conversions = $generatedConversions;
+
+    $file = makeTestFileWithMedia($media);
+
+    expect($file->getUrl($conversion))->toBe('https://cdn.test/public/original.jpg')
+        ->and($media->requestedUrls)->toBe([''])
+        ->and($media->requestedTemporaryUrls)->toBe([]);
+})->with([
+    'missing thumbnail' => ['thumb', []],
+    'preview marked as not generated' => ['preview', ['preview' => false]],
+]);
+
+it('uses the original disk visibility when an image conversion is missing', function () {
+    config()->set('filesystems.disks.s3.visibility', 'private');
+    config()->set('filesystems.disks.public.visibility', 'public');
+
+    $media = makeFakeMedia('s3', 'public');
+    $media->mime_type = 'image/png';
+    $media->generated_conversions = [];
+
+    $file = makeTestFileWithMedia($media);
+
+    expect($file->getUrl('thumb'))->toBe('https://signed.test/s3/original.jpg')
+        ->and($media->requestedTemporaryUrls)->toBe([''])
+        ->and($media->requestedUrls)->toBe([]);
+});
+
+it('does not fall back to the original for non-image conversions', function () {
+    config()->set('filesystems.disks.public.visibility', 'public');
+
+    $media = makeFakeMedia('public');
+    $media->mime_type = 'video/mp4';
+    $media->generated_conversions = [];
+
+    $file = makeTestFileWithMedia($media);
+
+    expect($file->getUrl('thumb'))->toBe('https://cdn.test/public/thumb.jpg')
+        ->and($media->requestedUrls)->toBe(['thumb'])
+        ->and($media->requestedTemporaryUrls)->toBe([]);
 });
