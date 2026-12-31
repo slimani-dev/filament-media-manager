@@ -2,6 +2,22 @@
 
 All notable changes to `filament-media-manager` will be documented in this file.
 
+## v0.17.4 - 2026-12-31
+
+### Security
+- **Cross-site scripting and server-side requests through `MediaFileEntry` previews**: The preview action displayed whatever URL the browser (or a crafted link to a page containing the entry) passed to it, so a `javascript:` URL could run in the visitor's session, and the server could be made to request arbitrary URLs. The action now only accepts one of the entry's own files. If you published `media-file-entry.blade.php`, publish it again.
+- **Uploads no longer touch the root of the media disk**: The upload action first stored files on the media disk under their original name. A rejected file such as `shell.php` stayed there, publicly reachable on a public disk, and an upload could overwrite and then remove an existing file with the same name. Uploads now stay in Livewire's temporary storage until the media library accepts them.
+- **Conversion regeneration stays in scope**: Saving or removing a crop, or regenerating selected files, regenerated every file, including other tenants' files. Only the targeted files, or the current tenant's, are regenerated now.
+
+### Fixed
+- **Missing conversions**: Images whose `thumb` or `preview` was never generated show the original instead of a broken image (thanks @aymanalhattami, #22).
+- **Disabled Blade Icons components**: Views no longer use `<x-heroicon-*>`, which failed with "Unable to locate a class or view for component" when an app disables them (#20).
+- **Accepted file types**: Types containing special characters, such as `image/svg+xml`, are matched correctly.
+- **Filament 5.12 compatibility**: `RepeatableEntry` with `table()` called an internal Filament method that has been renamed.
+
+### Added
+- **Arabic translations**: Crop controls, tag, filter and file actions are fully translated (thanks @aymanalhattami, #23).
+
 ## v0.17.3 - 2026-11-04
 
 ### Security
