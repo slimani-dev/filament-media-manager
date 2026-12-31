@@ -59,7 +59,7 @@
     <div class="fi-media-item-thumbnail-container">
         @if($isFolder)
             <div class="relative transition-transform duration-300 group-hover:scale-110">
-                <x-heroicon-s-folder class="fi-media-item-folder-icon" />
+                {{ svg('heroicon-s-folder', 'fi-media-item-folder-icon') }}
                 <div class="absolute inset-x-0 bottom-2 flex justify-center">
                     <span
                         class="px-1.5 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-400 text-[10px] font-bold">
@@ -77,13 +77,13 @@
                 >
 
                 @if(str($item->mime_type)->startsWith('video/'))
-                    <x-heroicon-s-play-circle class="fi-media-item-video-icon" />
+                    {{ svg('heroicon-s-play-circle', 'fi-media-item-video-icon') }}
                 @endif
 
             @else
                 <div class="flex flex-col items-center gap-2 transition-transform duration-300 group-hover:scale-110">
                     <div class="relative">
-                        <x-heroicon-s-document-text class="fi-media-item-file-icon" />
+                        {{ svg('heroicon-s-document-text', 'fi-media-item-file-icon') }}
                         <span
                             class="absolute bottom-1 right-0 px-1 py-0.5 rounded fi-media-extension-badge ext-{{ strtolower($item->extension) }} text-[8px] font-bold uppercase ring-1 ring-white dark:ring-gray-800">
                             {{ $item->extension ?? __('media-manager::media-manager.common.file_fallback') }}
@@ -103,7 +103,7 @@
                 x-on:click.stop="$wire.toggleSelection('{{ $isFolder ? "folder-" : "file-" }}{{ $item->id }}')"
                 class="fi-media-item-selection-button"
             >
-                <x-heroicon-m-check class="w-4 h-4" />
+                {{ svg('heroicon-m-check', 'w-4 h-4') }}
             </button>
         </div>
 
@@ -119,9 +119,9 @@
             <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100 truncate flex items-center gap-1.5"
                 title="{{ $item->name }}">
                 @if($isFolder)
-                    <x-heroicon-m-folder class="w-3.5 h-3.5 text-amber-500" />
+                    {{ svg('heroicon-m-folder', 'w-3.5 h-3.5 text-amber-500') }}
                 @else
-                    <x-heroicon-m-document class="w-3.5 h-3.5 text-gray-400" />
+                    {{ svg('heroicon-m-document', 'w-3.5 h-3.5 text-gray-400') }}
                 @endif
                 <span class="truncate">{{ $item->name }}</span>
             </h4>

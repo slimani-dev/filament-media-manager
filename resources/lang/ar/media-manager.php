@@ -12,6 +12,7 @@ return [
         'browse_media' => 'تصفح الوسائط',
         'cancel' => 'إلغاء',
         'select' => 'تحديد',
+        'deselect' => 'إلغاء التحديد',
         'select_file' => 'تحديد ملف',
         'change_file' => 'تغيير الملف',
         'create_folder' => 'إنشاء مجلد',
@@ -36,6 +37,9 @@ return [
         'force_regeneration' => 'فرض إعادة الإنشاء',
         'edit' => 'تعديل',
         'replace_file' => 'استبدال الملف',
+        'choose_crop' => 'اختيار القص',
+        'save_crop' => 'حفظ القص',
+        'remove_crop' => 'إزالة القص',
     ],
     'fields' => [
         'search_files' => 'البحث في الملفات...',
@@ -53,6 +57,8 @@ return [
         'min_size_mb' => 'الحجم الأدنى (ميغابايت)',
         'max_size_mb' => 'الحجم الأقصى (ميغابايت)',
         'specific_conversions' => 'تحويلات محددة',
+        'crop_variants' => 'خيارات القص',
+        'conversion' => 'التحويل',
     ],
 
     'sort' => [
@@ -101,6 +107,13 @@ return [
         'no_alt_text' => 'لا يوجد نص بديل',
         'upload_name_help' => 'اختياري. إذا تُرك فارغاً، سيتم استخدام اسم الملف الأصلي كعنوان.',
         'alt_text_help' => 'يُستخدم لسمة النص البديل (alt) للصورة وتحسين محركات البحث (SEO).',
+        'no_manual_crops' => 'لم يتم ضبط أي قص يدوي',
+        'choose_crop_heading' => 'اختيار القص',
+        'crop_saved' => 'تم حفظ القص وإعادة إنشاء التحويل',
+        'crop_removed' => 'تمت إزالة القص اليدوي وإعادة إنشاء التحويل تلقائياً',
+        'crop_min_dimensions' => 'يجب ألا يقل عرض القص وارتفاعه عن بكسل واحد.',
+        'crop_outside_image' => 'يجب أن يبقى القص ضمن أبعاد الصورة الأصلية.',
+        'conversion_unavailable' => 'التحويل المحدد غير متاح لهذا الملف.',
     ],
 
     'details' => [

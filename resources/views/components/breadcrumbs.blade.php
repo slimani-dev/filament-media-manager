@@ -11,7 +11,7 @@
         wire:click.stop="setCurrentFolder(null)"
         class="flex items-center justify-center p-1 rounded-md hover:bg-gray-100 hover:text-primary-600 dark:hover:bg-gray-800 dark:hover:text-primary-400 transition-colors shrink-0"
     >
-        <x-heroicon-s-home class="w-5 h-5 text-gray-400 dark:text-gray-500 group-hover:text-primary-600 dark:group-hover:text-primary-400" />
+        {{ svg('heroicon-s-home', 'w-5 h-5 text-gray-400 dark:text-gray-500 group-hover:text-primary-600 dark:group-hover:text-primary-400') }}
     </button>
 
     @if($count > 0)
@@ -19,7 +19,7 @@
         {{-- Ellipsis Dropdown for hidden items --}}
         @if($hasHidden)
             <div x-data="{ dropdownOpen: false }" class="relative flex items-center shrink-0">
-                <x-heroicon-m-chevron-right class="w-4 h-4 mx-1 text-gray-300 dark:text-gray-600 flex-shrink-0" />
+                {{ svg('heroicon-m-chevron-right', 'w-4 h-4 mx-1 text-gray-300 dark:text-gray-600 flex-shrink-0') }}
 
                 <button
                     x-on:click="dropdownOpen = !dropdownOpen"
@@ -27,7 +27,7 @@
                     class="p-1 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-400 font-bold focus:outline-none focus:ring-2 focus:ring-primary-500"
                     title="{{ __('media-manager::media-manager.messages.show_hidden_folders') }}"
                 >
-                    <x-heroicon-m-ellipsis-horizontal class="w-5 h-5" />
+                    {{ svg('heroicon-m-ellipsis-horizontal', 'w-5 h-5') }}
                 </button>
 
                 <!-- Dropdown Menu -->
@@ -59,7 +59,7 @@
         @foreach($breadcrumbs as $index => $breadcrumb)
             @if($index >= $count - $visibleCount)
                 <div class="flex items-center min-w-0 shrink">
-                    <x-heroicon-m-chevron-right class="w-4 h-4 mx-1 text-gray-300 dark:text-gray-600 flex-shrink-0" />
+                    {{ svg('heroicon-m-chevron-right', 'w-4 h-4 mx-1 text-gray-300 dark:text-gray-600 flex-shrink-0') }}
 
                     <button
                         type="button"

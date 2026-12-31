@@ -12,6 +12,7 @@ return [
         'browse_media' => 'Medien durchsuchen',
         'cancel' => 'Abbrechen',
         'select' => 'Auswählen',
+        'deselect' => 'Auswahl aufheben',
         'select_file' => 'Datei auswählen',
         'change_file' => 'Datei ändern',
         'create_folder' => 'Ordner erstellen',
@@ -110,6 +111,9 @@ return [
         'choose_crop_heading' => 'Ausschnitt wählen',
         'crop_saved' => 'Ausschnitt gespeichert, Konvertierung wird neu generiert',
         'crop_removed' => 'Manueller Ausschnitt entfernt, Konvertierung wird automatisch neu generiert',
+        'crop_min_dimensions' => 'Breite und Höhe des Ausschnitts müssen mindestens ein Pixel betragen.',
+        'crop_outside_image' => 'Der Ausschnitt muss innerhalb der Abmessungen des Originalbildes liegen.',
+        'conversion_unavailable' => 'Die ausgewählte Konvertierung ist für diese Datei nicht verfügbar.',
     ],
 
     'details' => [

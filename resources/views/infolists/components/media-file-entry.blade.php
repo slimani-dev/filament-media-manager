@@ -22,7 +22,7 @@
 
             <div
                 @if ($getAction())
-                    x-on:click.stop="$wire.mountAction('preview', { url: @js($file->getUrl()) }, { schemaComponent: @js($getKey()) })"
+                    x-on:click.stop="$wire.mountAction('preview', { file: @js($file->getKey()) }, { schemaComponent: @js($getKey()) })"
                     role="button"
                 @endif
                 @class([
@@ -46,13 +46,13 @@
 
                     @if ($isVideo)
                         <div class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-                             <x-heroicon-s-play-circle class="h-8 w-8 text-white/70 drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:text-white/90" />
+                             {{ svg('heroicon-s-play-circle', 'h-8 w-8 text-white/70 drop-shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:text-white/90') }}
                         </div>
                     @endif
                 @else
                     <div class="flex h-full w-full flex-col items-center justify-center gap-2 p-2">
                         <div class="relative transition-transform duration-300 group-hover:scale-110">
-                            <x-heroicon-s-document-text class="fi-in-document-text h-10 w-10 text-gray-400 dark:text-gray-500" />
+                            {{ svg('heroicon-s-document-text', 'fi-in-document-text h-10 w-10 text-gray-400 dark:text-gray-500') }}
                             <span class="absolute -bottom-1 -right-1 rounded bg-gray-500 px-1 py-0.5 text-[8px] font-bold uppercase text-white ring-1 ring-white dark:ring-gray-800">
                                 {{ str($file->extension)->upper() ?? 'FILE' }}
                             </span>
@@ -69,7 +69,7 @@
                 <!-- Hover Overlay -->
                 @if ($getAction())
                     <div class="absolute inset-0 z-10 flex items-center justify-center bg-primary-500/10 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                        <x-heroicon-m-eye class="h-6 w-6 text-primary-600 dark:text-primary-400" />
+                        {{ svg('heroicon-m-eye', 'h-6 w-6 text-primary-600 dark:text-primary-400') }}
                     </div>
                 @endif
             </div>

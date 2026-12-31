@@ -31,7 +31,7 @@
                 <img :src="selectedFile?.url" class="w-full h-full object-contain" />
                 <button type="button" @click="state = null; selectedFile = null"
                     class="absolute top-2 right-2 bg-white/80 rounded-full p-1 text-gray-500 hover:text-red-500 shadow-sm transition">
-                    <x-heroicon-s-x-mark class="w-5 h-5" />
+                    {{ svg('heroicon-s-x-mark', 'w-5 h-5') }}
                 </button>
             </div>
         </div>

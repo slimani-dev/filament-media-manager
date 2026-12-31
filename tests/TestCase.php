@@ -14,6 +14,7 @@ use Filament\PanelProvider;
 use Filament\Schemas\SchemasServiceProvider;
 use Filament\Support\SupportServiceProvider;
 use Filament\Widgets\WidgetsServiceProvider;
+use Hugomyb\FilamentMediaAction\FilamentMediaActionServiceProvider;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Session\Middleware\StartSession;
@@ -58,6 +59,7 @@ class TestCase extends Orchestra
             NotificationsServiceProvider::class,
             BladeIconsServiceProvider::class,
             BladeHeroiconsServiceProvider::class,
+            FilamentMediaActionServiceProvider::class,
             MediaLibraryServiceProvider::class,
             MediaManagerServiceProvider::class,
             SchemasServiceProvider::class,

@@ -12,6 +12,7 @@ return [
         'browse_media' => 'مرور رسانه',
         'cancel' => 'لغو',
         'select' => 'انتخاب',
+        'deselect' => 'لغو انتخاب',
         'select_file' => 'انتخاب فایل',
         'change_file' => 'تغییر فایل',
         'create_folder' => 'ایجاد پوشه',
@@ -36,6 +37,9 @@ return [
         'force_regeneration' => 'اجبار در بازتولید',
         'edit' => 'ویرایش',
         'replace_file' => 'جایگزینی فایل',
+        'choose_crop' => 'انتخاب برش',
+        'save_crop' => 'ذخیره برش',
+        'remove_crop' => 'حذف برش',
     ],
     'fields' => [
         'search_files' => 'جستجوی فایل‌ها...',
@@ -53,6 +57,8 @@ return [
         'min_size_mb' => 'حداقل اندازه (MB)',
         'max_size_mb' => 'حداکثر اندازه (MB)',
         'specific_conversions' => 'تبدیل‌های مشخص',
+        'crop_variants' => 'انواع برش',
+        'conversion' => 'تبدیل',
     ],
 
     'sort' => [
@@ -101,6 +107,13 @@ return [
         'no_alt_text' => 'بدون متن جایگزین',
         'upload_name_help' => 'اختیاری. اگر خالی بماند، نام اصلی فایل به‌عنوان عنوان استفاده می‌شود.',
         'alt_text_help' => 'برای ویژگی alt تصویر و SEO استفاده می‌شود.',
+        'no_manual_crops' => 'هیچ برش دستی تنظیم نشده است',
+        'choose_crop_heading' => 'انتخاب برش',
+        'crop_saved' => 'برش ذخیره و تبدیل بازتولید شد',
+        'crop_removed' => 'برش دستی حذف و تبدیل به‌طور خودکار بازتولید شد',
+        'crop_min_dimensions' => 'عرض و ارتفاع برش باید حداقل یک پیکسل باشد.',
+        'crop_outside_image' => 'برش باید در محدوده ابعاد تصویر اصلی باقی بماند.',
+        'conversion_unavailable' => 'تبدیل انتخاب‌شده برای این فایل در دسترس نیست.',
     ],
 
     'details' => [

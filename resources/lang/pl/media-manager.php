@@ -12,6 +12,7 @@ return [
         'browse_media' => 'Przeglądaj media',
         'cancel' => 'Anuluj',
         'select' => 'Wybierz',
+        'deselect' => 'Odznacz',
         'select_file' => 'Wybierz plik',
         'change_file' => 'Zmień plik',
         'create_folder' => 'Utwórz folder',
@@ -36,6 +37,9 @@ return [
         'force_regeneration' => 'Wymuś ponowne generowanie',
         'edit' => 'Edytuj',
         'replace_file' => 'Zastąp plik',
+        'choose_crop' => 'Wybierz kadr',
+        'save_crop' => 'Zapisz kadr',
+        'remove_crop' => 'Usuń kadr',
     ],
     'fields' => [
         'search_files' => 'Szukaj plików...',
@@ -53,6 +57,8 @@ return [
         'min_size_mb' => 'Min. rozmiar (MB)',
         'max_size_mb' => 'Maks. rozmiar (MB)',
         'specific_conversions' => 'Określone konwersje',
+        'crop_variants' => 'Warianty kadru',
+        'conversion' => 'Konwersja',
     ],
 
     'sort' => [
@@ -101,6 +107,13 @@ return [
         'no_alt_text' => 'Brak tekstu alternatywnego',
         'upload_name_help' => 'Opcjonalne. Jeśli pozostanie puste, jako tytuł zostanie użyta oryginalna nazwa pliku.',
         'alt_text_help' => 'Używane dla atrybutu alt obrazu i SEO.',
+        'no_manual_crops' => 'Nie ustawiono ręcznego kadrowania',
+        'choose_crop_heading' => 'Wybierz kadr',
+        'crop_saved' => 'Kadr zapisano, a konwersję wygenerowano ponownie',
+        'crop_removed' => 'Ręczny kadr usunięto, a konwersję automatycznie wygenerowano ponownie',
+        'crop_min_dimensions' => 'Szerokość i wysokość kadru muszą wynosić co najmniej jeden piksel.',
+        'crop_outside_image' => 'Kadr musi mieścić się w wymiarach oryginalnego obrazu.',
+        'conversion_unavailable' => 'Wybrana konwersja nie jest dostępna dla tego pliku.',
     ],
 
     'details' => [

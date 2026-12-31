@@ -12,6 +12,7 @@ return [
         'browse_media' => 'Sfoglia media',
         'cancel' => 'Annulla',
         'select' => 'Seleziona',
+        'deselect' => 'Deseleziona',
         'select_file' => 'Seleziona file',
         'change_file' => 'Cambia file',
         'create_folder' => 'Crea cartella',
@@ -36,6 +37,9 @@ return [
         'force_regeneration' => 'Forza rigenerazione',
         'edit' => 'Modifica',
         'replace_file' => 'Sostituisci file',
+        'choose_crop' => 'Scegli ritaglio',
+        'save_crop' => 'Salva ritaglio',
+        'remove_crop' => 'Rimuovi ritaglio',
     ],
     'fields' => [
         'search_files' => 'Cerca file...',
@@ -53,6 +57,8 @@ return [
         'min_size_mb' => 'Dimensione min. (MB)',
         'max_size_mb' => 'Dimensione max. (MB)',
         'specific_conversions' => 'Conversioni specifiche',
+        'crop_variants' => 'Varianti di ritaglio',
+        'conversion' => 'Conversione',
     ],
 
     'sort' => [
@@ -101,6 +107,13 @@ return [
         'no_alt_text' => 'Nessun testo alternativo',
         'upload_name_help' => 'Opzionale. Se lasciato vuoto, il nome file originale verrà usato come titolo.',
         'alt_text_help' => 'Usato per l’attributo alt dell’immagine e per la SEO.',
+        'no_manual_crops' => 'Nessun ritaglio manuale impostato',
+        'choose_crop_heading' => 'Scegli ritaglio',
+        'crop_saved' => 'Ritaglio salvato e conversione rigenerata',
+        'crop_removed' => 'Ritaglio manuale rimosso, conversione rigenerata automaticamente',
+        'crop_min_dimensions' => 'La larghezza e l’altezza del ritaglio devono essere di almeno un pixel.',
+        'crop_outside_image' => 'Il ritaglio deve rimanere entro le dimensioni dell’immagine originale.',
+        'conversion_unavailable' => 'La conversione selezionata non è disponibile per questo file.',
     ],
 
     'details' => [

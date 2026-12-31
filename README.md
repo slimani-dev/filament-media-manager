@@ -507,6 +507,16 @@ Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed re
 
 Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
 
+## Restricting uploads
+
+Any user who can open the media browser can upload files. Spatie Media Library rejects server-side scripts, but not
+`.html` or `.svg` files, which can run JavaScript when opened from your own domain. If you don't trust every uploader,
+list the extensions you allow in `config/media-library.php`:
+
+```php
+'allowed_extensions' => ['jpg', 'jpeg', 'png', 'webp', 'gif', 'pdf', 'docx', 'xlsx', 'mp4'],
+```
+
 ## Security Vulnerabilities
 
 Please review [our security policy](SECURITY.md) on how to report security vulnerabilities.

@@ -30,23 +30,22 @@ use Filament\Support\Icons\Heroicon;
 use Hugomyb\FilamentMediaAction\Actions\MediaAction;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Number;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
 use Slimani\MediaManager\Components\MediaItem;
@@ -454,7 +453,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                                 ]),
                                 Flex::make([
                                     Action::make('closeFilter')
-                                        ->label('Close')
+                                        ->label(__('media-manager::media-manager.actions.close'))
                                         ->icon(Heroicon::XCircle)
                                         ->color('danger')
                                         ->action(function () {
@@ -462,7 +461,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                                             $this->clearCachedSchemas();
                                         }),
                                     Action::make('clearFilters')
-                                        ->label('Clear Filters')
+                                        ->label(__('media-manager::media-manager.actions.clear_filters'))
                                         ->color('danger')
                                         ->outlined()
                                         ->disabled(fn () => ! $this->hasActiveFilters())
@@ -580,7 +579,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                                                                 return Flex::make([
                                                                     TextEntry::make('extension')
                                                                         ->hiddenLabel()
-                                                                        ->state(filled($item->extension) ? str($item->extension)->upper() : 'FILE')
+                                                                        ->state(filled($item->extension) ? str($item->extension)->upper() : __('media-manager::media-manager.common.file_fallback'))
                                                                         ->size(TextSize::ExtraSmall)
                                                                         ->badge(),
                                                                     TextEntry::make('size')
@@ -596,11 +595,13 @@ class MediaBrowser extends Component implements HasActions, HasForms
                                                         })
                                                         ->suffixActions([
                                                             Action::make('deselect')
+                                                                ->label(__('media-manager::media-manager.actions.deselect'))
                                                                 ->iconButton()
                                                                 ->icon(Heroicon::XMark)
                                                                 ->color('danger')
                                                                 ->action(fn () => $this->toggleSelection($itemKey)),
                                                             Action::make('locate')
+                                                                ->label(__('media-manager::media-manager.actions.locate'))
                                                                 ->iconButton()
                                                                 ->icon(Heroicon::OutlinedMagnifyingGlassCircle)
                                                                 ->action(fn () => $this->locateItem($itemKey)),
@@ -611,6 +612,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                                                                 ->media(fn () => $item->getUrl())
                                                                 ->visible($item instanceof ($this->getFileModel())),
                                                             Action::make('open_url')
+                                                                ->label(__('media-manager::media-manager.actions.open'))
                                                                 ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
                                                                 ->iconButton()
                                                                 ->url(fn () => $item->getUrl(), true)
@@ -809,8 +811,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
         }
 
         foreach ($this->acceptedFileTypes as $type) {
-            $typePattern = str_replace(['/', '*'], ['\/', '.*'], $type);
-            if (preg_match("/^{$typePattern}$/i", $file->mime_type)) {
+            if (Str::is($type, (string) $file->mime_type, ignoreCase: true)) {
                 return true;
             }
         }
@@ -1112,7 +1113,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
 
             TextEntry::make('sel_thumb')
                 ->hiddenLabel()
-                ->state(new HtmlString(Blade::render('<div class="flex items-center justify-center bg-gray-100 dark:bg-gray-800 rounded-lg h-32"><x-heroicon-o-document-text class="w-12 h-12 text-gray-400" /></div>')))
+                ->state(new HtmlString('<div class="flex items-center justify-center bg-gray-100 dark:bg-gray-800 rounded-lg h-32">'.svg('heroicon-o-document-text', 'w-12 h-12 text-gray-400')->toHtml().'</div>'))
                 ->html()
                 ->visible(! str($file->mime_type)->startsWith('image/') && ! str($file->mime_type)->startsWith('video/')),
 
@@ -1165,6 +1166,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                 ->limit(30)
                 ->hintActions([
                     Action::make('locate')
+                        ->label(__('media-manager::media-manager.actions.locate'))
                         ->iconButton()
                         ->icon(Heroicon::OutlinedMagnifyingGlassCircle)
                         ->action(fn () => $this->locateItem("file-{$file->id}")),
@@ -1174,6 +1176,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                         ->icon(Heroicon::OutlinedEye)
                         ->media($file->getUrl()),
                     Action::make('open_url')
+                        ->label(__('media-manager::media-manager.actions.open'))
                         ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
                         ->iconButton()
                         ->url($file->getUrl(), true),
@@ -1192,6 +1195,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                 ->visible(fn () => $this->isEditingTags)
                 ->hintAction(
                     Action::make('saveTags')
+                        ->label(__('media-manager::media-manager.actions.save_tags'))
                         ->icon('heroicon-m-check')
                         ->color('success')
                         ->action(fn () => $this->saveTags())
@@ -1206,6 +1210,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                 ->badge()
                 ->hintAction(
                     Action::make('editTags')
+                        ->label(__('media-manager::media-manager.actions.edit_tags'))
                         ->icon('heroicon-m-pencil-square')
                         ->action(function () use ($file) {
                             $this->selectedFileId = $file->id;
@@ -1333,9 +1338,8 @@ class MediaBrowser extends Component implements HasActions, HasForms
         $media->save();
 
         Artisan::call('media-library:regenerate', [
-            'modelType' => $file::class,
-            '--ids' => (string) $file->id,
-            '--only' => $conversionName,
+            '--ids' => [$media->getKey()],
+            '--only' => [$conversionName],
             '--force' => true,
         ]);
 
@@ -1376,9 +1380,8 @@ class MediaBrowser extends Component implements HasActions, HasForms
         $media->save();
 
         Artisan::call('media-library:regenerate', [
-            'modelType' => $file::class,
-            '--ids' => (string) $file->id,
-            '--only' => $conversionName,
+            '--ids' => [$media->getKey()],
+            '--only' => [$conversionName],
             '--force' => true,
         ]);
 
@@ -1413,7 +1416,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
 
         if ($crop['width'] < 1 || $crop['height'] < 1) {
             throw ValidationException::withMessages([
-                'cropData' => __('The crop width and height must be at least one pixel.'),
+                'cropData' => __('media-manager::media-manager.messages.crop_min_dimensions'),
             ]);
         }
 
@@ -1423,7 +1426,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
             && ($file->width < $crop['x'] + $crop['width'] || $file->height < $crop['y'] + $crop['height'])
         ) {
             throw ValidationException::withMessages([
-                'cropData' => __('The crop must stay within the original image dimensions.'),
+                'cropData' => __('media-manager::media-manager.messages.crop_outside_image'),
             ]);
         }
 
@@ -1439,7 +1442,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
 
         if (! $isRegistered) {
             throw ValidationException::withMessages([
-                'conversionName' => __('The selected conversion is not available for this file.'),
+                'conversionName' => __('media-manager::media-manager.messages.conversion_unavailable'),
             ]);
         }
     }
@@ -1499,6 +1502,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                 ->visible(fn () => $this->isEditingTags)
                 ->hintAction(
                     Action::make('saveFolderTags')
+                        ->label(__('media-manager::media-manager.actions.save_tags'))
                         ->icon('heroicon-m-check')
                         ->color('success')
                         ->action(fn () => $this->saveTags())
@@ -1513,6 +1517,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                 ->badge()
                 ->hintAction(
                     Action::make('editFolderTags')
+                        ->label(__('media-manager::media-manager.actions.edit_tags'))
                         ->icon('heroicon-m-pencil-square')
                         ->action(function () use ($folder) {
                             $this->editingFolderId = $folder->id;
@@ -1766,8 +1771,9 @@ class MediaBrowser extends Component implements HasActions, HasForms
                 FileUpload::make('files')
                     ->label(__('media-manager::media-manager.fields.files'))
                     ->multiple()
-                    ->preserveFilenames()
-                    ->disk(fn () => filament('media-manager')->getDisk())
+                    // Keep the uploads in Livewire's temporary storage: storing them on the media disk under
+                    // their client-provided name would expose rejected files (e.g. `.php`) and overwrite others.
+                    ->storeFiles(false)
                     ->required(),
                 TagsInput::make('tags')
                     ->label(__('media-manager::media-manager.fields.tags'))
@@ -1778,10 +1784,9 @@ class MediaBrowser extends Component implements HasActions, HasForms
                     ->label(__('media-manager::media-manager.fields.alt_text')),
             ])
             ->action(function (array $data) {
+                /** @var TemporaryUploadedFile $file */
                 foreach ($data['files'] as $file) {
-                    $filename = $file instanceof UploadedFile
-                        ? $file->getClientOriginalName()
-                        : basename($file);
+                    $filename = $file->getClientOriginalName();
 
                     $name = pathinfo($filename, PATHINFO_FILENAME);
 
@@ -1802,54 +1807,9 @@ class MediaBrowser extends Component implements HasActions, HasForms
                     }
 
                     try {
-                        $diskName = filament('media-manager')->getDisk();
-
-                        if ($file instanceof UploadedFile) {
-                            $media = $fileModel->addMediaFromString($file->get())
-                                ->usingFileName($filename)
-                                ->toMediaCollection('default', $diskName);
-                        } else {
-                            // $file is a path representing a temporarily uploaded file string from Livewire FileUpload
-                            $disk = Storage::disk($diskName);
-
-                            // Try to find the actual path by checking existence
-                            // Some S3 providers return 403 for HeadObject if file doesn't exist or permissions are tight
-                            $pathsToTry = [
-                                $file,
-                                'livewire-tmp/'.$file,
-                            ];
-
-                            $actualPath = $file;
-                            foreach ($pathsToTry as $candidate) {
-                                try {
-                                    if ($disk->exists($candidate)) {
-                                        $actualPath = $candidate;
-                                        break;
-                                    }
-                                } catch (\Throwable $e) {
-                                    // If exists() fails, we'll try the next candidate or let addMediaFromDisk fail
-                                    continue;
-                                }
-                            }
-
-                            try {
-                                $media = $fileModel->addMediaFromDisk($actualPath, $diskName)
-                                    ->usingFileName($filename)
-                                    ->toMediaCollection('default', $diskName);
-                            } catch (\Throwable $e) {
-                                // Fallback: If addMediaFromDisk fails, try getting the content directly
-                                // (sometimes GetObject works when HeadObject/exists fails)
-                                try {
-                                    $content = $disk->get($actualPath);
-                                    $media = $fileModel->addMediaFromString($content)
-                                        ->usingFileName($filename)
-                                        ->toMediaCollection('default', $diskName);
-                                } catch (\Throwable $finalError) {
-                                    // Re-throw the original error if fallback also fails
-                                    throw $e;
-                                }
-                            }
-                        }
+                        $media = $fileModel->addMediaFromStream($file->readStream())
+                            ->usingFileName($filename)
+                            ->toMediaCollection('default', filament('media-manager')->getDisk());
 
                         $fileModel->update([
                             'size' => $media->size,

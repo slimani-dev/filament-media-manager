@@ -165,16 +165,10 @@ class MediaManager extends Page implements HasActions, HasForms
                     ->action(function (array $data) {
                         /** @var MediaManagerPlugin $plugin */
                         $plugin = filament('media-manager');
-                        $params = [
-                            'modelType' => $plugin->getFileModel(),
-                        ];
-
-                        if (! empty($this->selectedFileIds)) {
-                            $params['--ids'] = implode(',', $this->selectedFileIds);
-                        }
+                        $params = [];
 
                         if (! empty($data['conversions'])) {
-                            $params['--only'] = implode(',', (array) $data['conversions']);
+                            $params['--only'] = array_values((array) $data['conversions']);
                         }
 
                         if ($data['only_missing']) {
@@ -190,7 +184,7 @@ class MediaManager extends Page implements HasActions, HasForms
                         }
 
                         try {
-                            Artisan::call('media-library:regenerate', $params);
+                            $this->regenerateConversions($plugin, $params);
                         } catch (\Exception $e) {
                             Notification::make()
                                 ->danger()
@@ -205,6 +199,35 @@ class MediaManager extends Page implements HasActions, HasForms
                 ->color('gray')
                 ->iconButton(),
         ];
+    }
+
+    /**
+     * The regenerate command ignores `--ids` when it gets a model type, and its ids are media ids,
+     * not file ids. A selection, or a tenant's library, is therefore passed as media ids only.
+     *
+     * @param  array<string, mixed>  $params
+     */
+    protected function regenerateConversions(MediaManagerPlugin $plugin, array $params): void
+    {
+        $fileModel = $plugin->getFileModel();
+        $modelType = (new $fileModel)->getMorphClass();
+
+        if (empty($this->selectedFileIds) && ! $plugin->isTenantAware()) {
+            Artisan::call('media-library:regenerate', ['modelType' => $modelType, ...$params]);
+
+            return;
+        }
+
+        $fileModel::query()
+            ->when($this->selectedFileIds, fn ($query, array $ids) => $query->whereKey($ids))
+            ->with('media')
+            ->chunkById(500, function ($files) use ($params): void {
+                $mediaIds = $files->flatMap(fn ($file) => $file->media->modelKeys())->all();
+
+                if ($mediaIds !== []) {
+                    Artisan::call('media-library:regenerate', ['--ids' => $mediaIds, ...$params]);
+                }
+            });
     }
 
     protected function getVersionInfo(): array

@@ -12,6 +12,7 @@ return [
         'browse_media' => 'Media bladeren',
         'cancel' => 'Annuleren',
         'select' => 'Selecteren',
+        'deselect' => 'Deselecteren',
         'select_file' => 'Bestand selecteren',
         'change_file' => 'Bestand wijzigen',
         'create_folder' => 'Map maken',
@@ -36,6 +37,9 @@ return [
         'force_regeneration' => 'Opnieuw genereren forceren',
         'edit' => 'Bewerken',
         'replace_file' => 'Bestand vervangen',
+        'choose_crop' => 'Uitsnede kiezen',
+        'save_crop' => 'Uitsnede opslaan',
+        'remove_crop' => 'Uitsnede verwijderen',
     ],
     'fields' => [
         'search_files' => 'Bestanden zoeken...',
@@ -53,6 +57,8 @@ return [
         'min_size_mb' => 'Min. grootte (MB)',
         'max_size_mb' => 'Max. grootte (MB)',
         'specific_conversions' => 'Specifieke conversies',
+        'crop_variants' => 'Uitsnedevarianten',
+        'conversion' => 'Conversie',
     ],
 
     'sort' => [
@@ -101,6 +107,13 @@ return [
         'no_alt_text' => 'Geen alt-tekst',
         'upload_name_help' => 'Optioneel. Als dit leeg blijft, wordt de originele bestandsnaam als titel gebruikt.',
         'alt_text_help' => 'Wordt gebruikt voor het alt-attribuut van de afbeelding en SEO.',
+        'no_manual_crops' => 'Geen handmatige uitsneden ingesteld',
+        'choose_crop_heading' => 'Uitsnede kiezen',
+        'crop_saved' => 'Uitsnede opgeslagen en conversie opnieuw gegenereerd',
+        'crop_removed' => 'Handmatige uitsnede verwijderd, conversie automatisch opnieuw gegenereerd',
+        'crop_min_dimensions' => 'De breedte en hoogte van de uitsnede moeten minstens één pixel zijn.',
+        'crop_outside_image' => 'De uitsnede moet binnen de afmetingen van de oorspronkelijke afbeelding blijven.',
+        'conversion_unavailable' => 'De geselecteerde conversie is niet beschikbaar voor dit bestand.',
     ],
 
     'details' => [

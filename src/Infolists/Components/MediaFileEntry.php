@@ -34,7 +34,17 @@ class MediaFileEntry extends ImageEntry
         $this->action(
             MediaAction::make('preview')
                 ->slideOver()
-                ->media(fn (array $arguments) => $arguments['url'] ?? null),
+                // The arguments come from the browser (or a link), so they only name one of this
+                // entry's own files; the URL is always resolved on the server.
+                ->media(function (array $arguments, MediaFileEntry $component): string {
+                    $url = $component->getFileRecords()
+                        ->first(fn (Model $file): bool => (string) $file->getKey() === (string) ($arguments['file'] ?? ''))
+                        ?->getUrl();
+
+                    abort_if(blank($url), 404);
+
+                    return $url;
+                }),
         );
     }
 

@@ -12,6 +12,7 @@ return [
         'browse_media' => 'Browse Media',
         'cancel' => 'Cancel',
         'select' => 'Select',
+        'deselect' => 'Deselect',
         'select_file' => 'Select File',
         'change_file' => 'Change File',
         'create_folder' => 'Create Folder',
@@ -110,6 +111,9 @@ return [
         'choose_crop_heading' => 'Choose crop',
         'crop_saved' => 'Crop saved and conversion regenerated',
         'crop_removed' => 'Manual crop removed, conversion regenerated automatically',
+        'crop_min_dimensions' => 'The crop width and height must be at least one pixel.',
+        'crop_outside_image' => 'The crop must stay within the original image dimensions.',
+        'conversion_unavailable' => 'The selected conversion is not available for this file.',
     ],
 
     'details' => [

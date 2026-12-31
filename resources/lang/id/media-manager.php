@@ -12,6 +12,7 @@ return [
         'browse_media' => 'Telusuri Media',
         'cancel' => 'Batal',
         'select' => 'Pilih',
+        'deselect' => 'Batalkan pilihan',
         'select_file' => 'Pilih File',
         'change_file' => 'Ubah File',
         'create_folder' => 'Buat Folder',
@@ -36,6 +37,9 @@ return [
         'force_regeneration' => 'Paksa Pembuatan Ulang',
         'edit' => 'Edit',
         'replace_file' => 'Ganti file',
+        'choose_crop' => 'Pilih pemotongan',
+        'save_crop' => 'Simpan pemotongan',
+        'remove_crop' => 'Hapus pemotongan',
     ],
     'fields' => [
         'search_files' => 'Cari file...',
@@ -53,6 +57,8 @@ return [
         'min_size_mb' => 'Ukuran Min (MB)',
         'max_size_mb' => 'Ukuran Maks (MB)',
         'specific_conversions' => 'Konversi Tertentu',
+        'crop_variants' => 'Varian pemotongan',
+        'conversion' => 'Konversi',
     ],
 
     'sort' => [
@@ -101,6 +107,13 @@ return [
         'no_alt_text' => 'Tidak ada teks alt',
         'upload_name_help' => 'Opsional. Jika dikosongkan, nama file asli akan digunakan sebagai judul.',
         'alt_text_help' => 'Digunakan untuk atribut alt gambar dan SEO.',
+        'no_manual_crops' => 'Belum ada pemotongan manual',
+        'choose_crop_heading' => 'Pilih pemotongan',
+        'crop_saved' => 'Pemotongan disimpan dan konversi dibuat ulang',
+        'crop_removed' => 'Pemotongan manual dihapus, konversi dibuat ulang secara otomatis',
+        'crop_min_dimensions' => 'Lebar dan tinggi pemotongan minimal harus satu piksel.',
+        'crop_outside_image' => 'Pemotongan harus tetap berada dalam dimensi gambar asli.',
+        'conversion_unavailable' => 'Konversi yang dipilih tidak tersedia untuk file ini.',
     ],
 
     'details' => [
