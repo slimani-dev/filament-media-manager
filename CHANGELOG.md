@@ -2,6 +2,11 @@
 
 All notable changes to `filament-media-manager` will be documented in this file.
 
+## v0.17.5 - 2027-01-01
+
+### Security
+- **Folder deletion bypassed the delete policies of its contents**: When the app registers a policy for the file or folder model, deleting a folder only asked it about that folder, then deleted every file and subfolder inside, including ones the user may not delete. Everything in the folder is now checked first, and the folder is kept whole if any of it may not be deleted. Apps without such a policy are not affected. Reported by Ugur Celik ([@ucsurf](https://github.com/ucsurf)).
+
 ## v0.17.4 - 2026-12-31
 
 ### Security

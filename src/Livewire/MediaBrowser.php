@@ -1883,7 +1883,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
 
             if ($type === 'folder') {
                 $folder = $this->getFolderModel()::find($id);
-                if ($folder && ! $this->canDeleteItem($folder)) {
+                if ($folder && ! $this->canDeleteFolderTree($folder)) {
                     $refused++;
                 } elseif ($folder) {
                     // Recursive deletion of children and files
@@ -1927,6 +1927,32 @@ class MediaBrowser extends Component implements HasActions, HasForms
         $user = auth()->user();
 
         return $user !== null && Gate::forUser($user)->allows('delete', $item);
+    }
+
+    /**
+     * Deleting a folder deletes everything beneath it, so every nested file and
+     * folder must be deletable too; otherwise the whole folder is kept.
+     */
+    protected function canDeleteFolderTree(Model $folder): bool
+    {
+        /** @var Folder $folder */
+        if (! $this->canDeleteItem($folder)) {
+            return false;
+        }
+
+        foreach ($folder->files as $file) {
+            if (! $this->canDeleteItem($file)) {
+                return false;
+            }
+        }
+
+        foreach ($folder->children as $subFolder) {
+            if (! $this->canDeleteFolderTree($subFolder)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     protected function hasDeletableSelection(): bool
